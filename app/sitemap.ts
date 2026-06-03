@@ -12,9 +12,7 @@ import { getAllJobDescriptions } from '@/app/(public)/resources/job-descriptions
 import { getAllInterviewQuestions } from '@/app/(public)/resources/interview-questions/_data';
 import { getAllScorecards } from '@/app/(public)/resources/scorecards/_data';
 import { getAllScreeningRubrics } from '@/app/(public)/resources/screening-rubrics/_data';
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
+import { SITE_URL as siteUrl } from '@/lib/site-config';
 
 export const revalidate = 3600;
 

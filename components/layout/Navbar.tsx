@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { appDashboardHref, appHomeHref } from '@/lib/site-config';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'https://app.hiresort.ai';
 
 const linkHover = {
   rest: { y: 0 },
@@ -92,7 +92,7 @@ const productMega: MegaConfig = {
     eyebrow: 'Get started',
     title: 'Try HireSort free',
     body: 'Screen resumes in seconds with AI-ranked shortlists.',
-    href: main_app_url + '/',
+    href: appHomeHref(),
     ctaLabel: 'Start for free',
   },
 };
@@ -249,7 +249,7 @@ const Navbar = () => {
     queueMicrotask(checkAuthCookie);
   }, []);
 
-  const dashboardHref = isLoggedIn ? main_app_url : `${main_app_url}/login`;
+  const dashboardHref = appDashboardHref(isLoggedIn);
 
   const scheduleClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);

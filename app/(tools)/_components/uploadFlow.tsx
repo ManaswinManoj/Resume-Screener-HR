@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LoadingScreen from "@/components/tools/LoadingScreen";
+import { appHomeHref, appLoginHref } from "@/lib/site-config";
 import {
   createToolApi,
   type CreateSessionInput,
@@ -25,8 +26,6 @@ import {
 } from "../_lib/api";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const MAIN_APP_URL = process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://app.hiresort.ai";
 
 // Mocked latency floor so the loading screen always gets one satisfying cycle even
 // on the fast path. The real call usually exceeds it; LoadingScreen owns the rest.
@@ -125,10 +124,10 @@ export default function UploadFlow({ config }: UploadFlowProps) {
           </div>
 
           <a
-            href={`${MAIN_APP_URL}/login`}
+            href={appLoginHref()}
             className="inline-flex h-8 items-center rounded-full bg-charcoal px-4 text-[13px] font-semibold text-ivory no-underline transition-colors hover:bg-accent shrink-0 justify-self-end"
           >
-            Log in
+            Get started
           </a>
         </div>
       </header>
@@ -267,7 +266,7 @@ export default function UploadFlow({ config }: UploadFlowProps) {
                     )}
                   </span>
                   <a
-                    href={MAIN_APP_URL}
+                    href={appHomeHref()}
                     className="shrink-0 inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg bg-copper text-white font-semibold hover:bg-copper-dark transition-colors"
                   >
                     Sign up for full access

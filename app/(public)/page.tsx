@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Hero from '@/components/home/Hero';
 import HowItWorks from '@/components/home/HowItWorks';
+import { SITE_URL as siteUrl } from '@/lib/site-config';
 
 // Below-the-fold sections — code-split so the initial home payload stays small.
 const Features = dynamic(() => import('@/components/home/Features'));
@@ -9,8 +10,6 @@ const Stats = dynamic(() => import('@/components/home/Stats'));
 const PopularResources = dynamic(() => import('@/components/home/PopularResources'));
 const ContactSection = dynamic(() => import('@/components/home/ContactSection'));
 const CTA = dynamic(() => import('@/components/home/CTA'));
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
 
 export const revalidate = 3600;
 

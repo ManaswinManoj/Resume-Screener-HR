@@ -20,7 +20,7 @@ type FormState = {
   query: string;
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
+import { SITE_URL as siteUrl } from '@/lib/site-config';
 
 const initialForm: FormState = { name: '', email: '', location: '', query: '' };
 

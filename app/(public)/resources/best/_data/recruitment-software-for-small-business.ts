@@ -31,7 +31,7 @@ export const recruitmentSoftwareForSmallBusiness: BestPage = {
       'Small businesses often hire with limited time, limited recruiting support, and little room for process complexity. The right recruitment software should help you screen resumes, track candidates, and build shortlists without enterprise ATS overhead.',
       'If your team is still using inboxes, spreadsheets, and manual resume review, start with the first bottleneck: finding qualified candidates faster and keeping every applicant easy to review.',
     ],
-    primaryCta: { label: 'Screen resumes for free', href: 'https://app.hiresort.ai/login' },
+    primaryCta: { label: 'Screen resumes for free', href: redirectURL },
   },
 
   whatToLookFor: {

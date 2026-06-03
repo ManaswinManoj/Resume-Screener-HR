@@ -5,7 +5,7 @@ import { Check, ArrowRight, Briefcase, GraduationCap, MapPin, PlayCircle } from 
 import { motion, type Variants } from 'framer-motion';
 import { trackCTAClick } from '@/lib/google_analytics_tracker';
 
-const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'http://localhost:3000';
+import { appLoginHref } from '@/lib/site-config';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const containerVariants: Variants = {
@@ -227,7 +227,7 @@ const Hero = () => {
 
       <div className="relative z-3 mt-9 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center">
         <a
-          href={main_app_url + '/login'}
+          href={appLoginHref()}
           target='_self'
           onClick={() => trackCTAClick('get_started', 'hero')}
           className="inline-flex items-center justify-center gap-2 rounded-md border border-copper bg-copper px-8 py-3.5 text-[15px] font-semibold leading-none text-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] no-underline transition-transform hover:-translate-y-0.5 hover:bg-copper-dark"

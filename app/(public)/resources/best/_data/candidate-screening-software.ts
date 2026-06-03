@@ -43,7 +43,7 @@ export const candidateScreeningSoftware: BestPage = {
       'Screening hundreds of resumes manually is slow, inconsistent, and hard to explain to hiring managers. Candidate screening software helps recruiters turn applicant volume into ranked, reviewable shortlists.',
       'This guide compares tools for AI resume screening, candidate ranking, scorecards, assessments, and high-volume qualification so you can choose the right screening workflow for your team.',
     ],
-    primaryCta: { label: 'Screen resumes for free', href: 'https://app.hiresort.ai/login' },
+    primaryCta: { label: 'Screen resumes for free', href: redirectURL },
   },
 
   whatToLookFor: {

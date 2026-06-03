@@ -7,7 +7,7 @@ import { resolveCoverImage } from '../_lib/cover';
 import { PostGrid } from './PostGrid';
 import { Pagination } from './Pagination';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
+import { SITE_URL as siteUrl } from '@/lib/site-config';
 
 export async function BlogListing({ page }: { page: number }) {
   const { posts, totalPages, page: safePage } = await getPaginatedPosts(page);

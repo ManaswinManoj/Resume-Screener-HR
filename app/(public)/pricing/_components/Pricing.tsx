@@ -6,7 +6,7 @@ import { trackCTAClick, trackEvent } from '@/lib/google_analytics_tracker';
 import Link from 'next/link';
 import type { PlanType } from '@/types/types';
 
-const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'http://localhost:3000';
+import { appLoginHref, checkoutHref } from '@/lib/site-config';
 
 const PLAN_SLUGS: Record<Exclude<PlanType, 'FREE'>, string> = {
   BUSINESS: 'business',
@@ -16,7 +16,7 @@ const PLAN_SLUGS: Record<Exclude<PlanType, 'FREE'>, string> = {
 };
 
 const checkoutUrl = (plan: 'BUSINESS' | 'PLUS' | 'PRO', yearly: boolean) =>
-  `${main_app_url}/checkout/${PLAN_SLUGS[plan]}?cycle=${yearly ? 'yearly' : 'monthly'}&from=pricing`;
+  checkoutHref(PLAN_SLUGS[plan], yearly);
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const headerVariants: Variants = {
@@ -239,7 +239,7 @@ const Pricing = ({ isLoggedIn, plan = "FREE" }: PricingProps) => {
               </motion.li>
             ))}
           </ul>
-          <motion.a href={`${main_app_url}/login`} onClick={selectPlan('free')} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} className={ctaSecondary}>
+          <motion.a href={appLoginHref()} onClick={selectPlan('free')} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} className={ctaSecondary}>
             {
               handleBtnTitle("FREE", plan)
             }

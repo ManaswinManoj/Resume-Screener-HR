@@ -5,12 +5,9 @@ import { Analytics } from '@vercel/analytics/next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 import BfcacheRemount from '@/components/layout/BfcacheRemount';
-
+import { SITE_URL as siteUrl } from '@/lib/site-config';
 
 const gtagKey = process.env.NEXT_PUBLIC_GA_ID || ''
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseHost = supabaseUrl

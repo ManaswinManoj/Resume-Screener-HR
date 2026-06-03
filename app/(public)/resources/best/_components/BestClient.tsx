@@ -31,7 +31,7 @@ const BestClient = ({ data }: Props) => {
   const ctaSlot = `best_${data.slug}_bottom_cta`;
   const heroPrimaryCta = data.hero.primaryCta ?? {
     label: 'Get Started with HireSort',
-    href: 'https://app.hiresort.ai/login',
+    href: '/tools/screening',
   };
   const heroSecondaryCta = data.hero.secondaryCta ?? null;
   const bottomPrimaryCta = data.cta.primary ?? heroPrimaryCta;

@@ -25,7 +25,7 @@
  */
 
 const KEY = '1296c215069702826079c3cc23ef3a47';
-const SITE_URL = (process.env.SITE_URL || 'https://hiresort.ai').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'http://localhost:3001').replace(/\/$/, '');
 const HOST = new URL(SITE_URL).host;
 const ENDPOINT = 'https://api.indexnow.org/IndexNow';
 

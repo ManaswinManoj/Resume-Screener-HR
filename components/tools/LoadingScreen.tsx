@@ -24,8 +24,9 @@ import {
 } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 
+import { appHomeHref } from '@/lib/site-config';
+
 const ease = [0.22, 1, 0.36, 1] as const;
-const MAIN_APP_URL = process.env.NEXT_PUBLIC_MAIN_APP_URL || "https://app.hiresort.ai";
 
 // ─── Progress model ──────────────────────────────────────────────────────────
 //
@@ -478,7 +479,7 @@ function TipCard({ tip }: { tip: LoadingTip }) {
         <Eyebrow icon={Zap} label="Unlock more" />
         <p className="text-sm leading-relaxed text-charcoal">{tip.text}</p>
         <a
-          href={MAIN_APP_URL}
+          href={appHomeHref()}
           className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent no-underline hover:underline underline-offset-2"
         >
           Sign up free

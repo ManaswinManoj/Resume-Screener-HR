@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
+import { SITE_URL } from '@/lib/site-config';
+
+const siteUrl = SITE_URL;
 
 /**
  * Robots policy. Explicit per-agent rules signal intent to crawlers and AI

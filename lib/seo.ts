@@ -1,5 +1,6 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
+import { SITE_URL } from './site-config';
+
+export { SITE_URL };
 
 export type BreadcrumbCrumb = {
   /** Display name of the crumb. */

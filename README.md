@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HireSort marketing site
 
-## Getting Started
+Next.js app for the HireSort marketing site, free tools, and interactive screening demo.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001) (dev server port is set in `package.json`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Self-hosted mode (default)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+By default, product CTAs stay **on this site** — no redirects to `app.hiresort.ai`:
 
-## Learn More
+| Action | Route |
+|--------|--------|
+| Screen resumes / get started | `/tools/screening` |
+| Interactive demo | `/demo` |
+| Free tools hub | `/free-tools` |
+| Paid plans (no external checkout) | `/contact?plan=…` |
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local` and adjust as needed:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.example .env.local
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Optional env vars:
 
-## Deploy on Vercel
+- `NEXT_PUBLIC_SITE_URL` — canonical URL for sitemap/OG (defaults to `http://localhost:3001`)
+- `NEXT_PUBLIC_API_URL` — screening demo API (defaults to `http://localhost:8000`)
+- `APP_BACKEND_URL` — contact form backend (defaults to `http://localhost:8000`)
+- `NEXT_PUBLIC_MAIN_APP_URL` — only set if you still want CTAs to point at a separate SaaS app
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Screening API
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`/tools/screening` and `/demo` call `NEXT_PUBLIC_API_URL` from the browser. Run your API locally on port 8000, or set the env var to your deployed API.
+
+## Build
+
+```bash
+npm run build
+npm start
+```

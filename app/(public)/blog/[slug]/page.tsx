@@ -22,7 +22,7 @@ const absoluteCover = (cover?: string) => {
   return r.startsWith('http') ? r : `${siteUrl}${r}`;
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
+import { SITE_URL as siteUrl } from '@/lib/site-config';
 
 type Params = Promise<{ slug: string }>;
 

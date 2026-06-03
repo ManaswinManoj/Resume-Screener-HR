@@ -1,8 +1,8 @@
 import type { FaqItem, JobDescriptionPage } from './types';
 
-const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'https://app.hiresort.ai';
+import { appHomeHref } from '@/lib/site-config';
 
-export const hsRedirect = `${main_app_url}/`;
+export const hsRedirect = appHomeHref();
 
 export const standardHowHireSortHelps = [
   'Turn the job description into a structured screening rubric.',
